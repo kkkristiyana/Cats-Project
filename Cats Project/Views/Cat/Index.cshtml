@@ -1,0 +1,38 @@
+﻿@using Cats_Project.Models;
+@{
+    ViewData["Title"] = "Cat Page";
+}
+
+<div>
+    <h1 class="display-6">Fluffy Duffy Munchkin Cats</h1>
+</div>
+<hr />
+    <div>
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Breed</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Count > 0)
+            {
+                foreach (var cat in Model)
+                {
+                    <tr>
+                        <td>@cat.Id</td>
+                        <td>@cat.Name</td>
+                        <td>@cat.Age</td>
+                        <td>@cat.Breed</td>
+                         
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+    </div>
