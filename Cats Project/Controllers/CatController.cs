@@ -15,9 +15,20 @@ namespace Cats_Project.Controllers
             _context=context;
         }
 
+        [HttpGet("/")]
         public IActionResult Index()
         {
-            return View();
+            var cats = _context.Cats.ToList();
+            return View("Index", cats);
+        }
+
+        [HttpGet("/cats/{id}")]
+        public IActionResult Details(int id)
+        {
+            var cat = _context.Cats.FirstOrDefault(x => x.Id == id);
+            if (cat == null) return NotFound();
+
+            return View("CatDetails", cat);
         }
 
         public IActionResult CatAdd(int? id)
@@ -30,6 +41,7 @@ namespace Cats_Project.Controllers
             if (cat == null) return NotFound();
             return View(cat);
         }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult CatAddForm(Cat model)

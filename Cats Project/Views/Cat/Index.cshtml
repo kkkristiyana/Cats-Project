@@ -8,31 +8,14 @@
 </div>
 <hr />
     <div>
-    </p>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Age</th>
-                <th>Breed</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (Model != null && Model.Count > 0)
-            {
-                foreach (var cat in Model)
-                {
-                    <tr>
-                        <td>@cat.Id</td>
-                        <td>@cat.Name</td>
-                        <td>@cat.Age</td>
-                        <td>@cat.Breed</td>
-                         
-                    </tr>
-                }
-            }
-        </tbody>
-    </table>
+    <ul>
+        @foreach (var cat in Model)
+        {
+            <li>
+                <a href="/cats/@cat.Id">@cat.Name</a>
+            </li>
+        }
+    </ul>
+
+    <a href="https://localhost:7206/Cat/CatAdd">Добавяне на котка</a>
     </div>
