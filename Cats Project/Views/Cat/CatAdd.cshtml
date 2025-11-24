@@ -5,7 +5,7 @@
     ViewData["Title"] = "CatAdd";
 }
 <h1>@ViewData["Title"]</h1>
-
+<div style=" background-color:aquamarine; border-radius:12px; ">
 <form asp-action="CatAddForm" method="post">
     <input type="hidden" asp-for="Id" />
 
@@ -32,6 +32,7 @@
 
     <button class="btn btn-primary" type="submit">Add cat</button>
 </form>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
